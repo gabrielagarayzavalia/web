@@ -6,10 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:up": "docker-compose up -d",
+    "db:down": "docker-compose down",
+    "db:logs": "docker-compose logs -f postgres",
+    "db:psql": "docker-compose exec postgres psql -U postgres -d northwind",
+    "db:convert": "node convert-to-postgresql.js",
+    "db:load": "node ejecutar-northwind.js"
   },
   "dependencies": {
+    "@types/pg": "^8.15.6",
     "next": "16.0.6",
+    "pg": "^8.16.3",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
